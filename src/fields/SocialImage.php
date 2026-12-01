@@ -2,6 +2,7 @@
 
 namespace bensomething\placard\fields;
 
+use bensomething\placard\gql\types\SocialImageType;
 use bensomething\placard\models\SocialImageValue;
 use bensomething\placard\Plugin;
 use Craft;
@@ -18,6 +19,7 @@ use craft\helpers\Json;
 use craft\models\FieldLayout;
 use craft\web\View;
 use CraftCms\Cms\Validation\Events\ValidationRulesResolving;
+use GraphQL\Type\Definition\Type;
 use yii\base\InvalidConfigException;
 use yii\db\Schema;
 
@@ -138,6 +140,19 @@ class SocialImage extends Field
             // Dropped when unused, so switching away and saving clears it.
             'assetId' => $value->source === SocialImageValue::CUSTOM ? $value->assetId : null,
             'style' => $value->style,
+        ];
+    }
+
+    /**
+     * An object, as the inherited string type can't represent the value and
+     * fails every query that selects the field.
+     */
+    public function getContentGqlType(): Type|array
+    {
+        return [
+            'name' => $this->handle,
+            'type' => SocialImageType::getType(),
+            'resolve' => SocialImageType::class . '::resolveField',
         ];
     }
 

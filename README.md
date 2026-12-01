@@ -116,6 +116,25 @@ Card text templates reach nested fields themselves: `'{seo.one().seoTitle ?? tit
 | `cardUrl(entry)` | The card's URL. Only live entries with a URL are served, so drafts and entries without a page (nested entries, sections without URLs) can't be read from it |
 | `defaultImageUrl()` | `defaultImagePath`, for pages with no entry, or null when it isn't set |
 
+### GraphQL
+
+A Social Image field gives the same URL as `shareImageUrl()`, along with the choice behind it:
+
+```graphql
+{
+  entries(section: "blog") {
+    ... on post_Entry {
+      socialImage {
+        url      # the image the entry shares
+        source   # card, custom, or field:<handle>
+        style    # the card style, or null for the default
+        assetId  # the custom image, when source is custom
+      }
+    }
+  }
+}
+```
+
 ### With SEOmatic or SEOmate
 
 With SEOmatic or SEOmate installed, Placard gives it each entry's share image. There's nothing to add to your templates: their `og:image` and `twitter:image` tags show the Social Image field's choice, or the card.
