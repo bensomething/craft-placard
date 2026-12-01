@@ -1,6 +1,6 @@
 # Release Notes for Placard
 
-## Unreleased
+## 1.0.0-beta.18 - 2026-12-01
 
 ### Fixed
 - GraphQL queries that selected a Social Image field failed, as the field declared a string it couldn't give. It's now a `PlacardSocialImage` object with `source`, `style`, `assetId` and `url`, the URL of the image the entry shares.
