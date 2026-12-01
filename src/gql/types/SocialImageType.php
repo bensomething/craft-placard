@@ -61,7 +61,11 @@ class SocialImageType extends ObjectType
      */
     public static function resolveField(ElementInterface $source, array $arguments, mixed $context, ResolveInfo $resolveInfo): ?array
     {
-        $value = $source instanceof Entry ? SocialImage::valueFor($source) : null;
+        if (!$source instanceof Entry) {
+            return null;
+        }
+
+        $value = SocialImage::valueFor($source);
 
         return $value ? ['value' => $value, 'entry' => $source] : null;
     }
